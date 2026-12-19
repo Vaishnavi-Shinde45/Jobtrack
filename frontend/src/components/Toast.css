@@ -1,0 +1,121 @@
+.toast-message {
+    position: fixed;
+    top: calc(var(--navbar-height) + 16px);
+    right: 24px;
+    z-index: 9999;
+    width: min(370px, calc(100vw - 32px));
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: toastSlideIn 0.28s var(--ease-out);
+}
+
+.toast-message.success {
+    border-left: 3.5px solid var(--status-selected);
+}
+
+.toast-message.error {
+    border-left: 3.5px solid var(--status-rejected);
+}
+
+.toast-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.toast-message.success .toast-icon {
+    background: var(--status-selected-bg);
+    color: var(--status-selected-text);
+}
+
+.toast-message.error .toast-icon {
+    background: var(--status-rejected-bg);
+    color: var(--status-rejected-text);
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-content strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.toast-content p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.toast-close {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+}
+
+.toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left;
+    animation: toastCountdown 3.8s linear forwards;
+}
+
+.toast-message.success .toast-progress {
+    background: var(--status-selected);
+}
+
+.toast-message.error .toast-progress {
+    background: var(--status-rejected);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toastCountdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media (max-width: 480px) {
+    .toast-message {
+        right: 16px;
+    }
+}
